@@ -1,7 +1,16 @@
 import { ReactNode } from "react";
-import { AlertCircle, ChevronLeft, ChevronRight, Inbox, Loader2, Search } from "lucide-react";
+import { AlertCircle, ChevronDown, ChevronLeft, ChevronRight, Inbox, Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -84,6 +93,70 @@ export const SelectField = ({
     ))}
   </select>
 );
+
+/**
+ * Multi-select filter: tick as many options as needed. An empty selection
+ * means "all", and the All row at the top clears back to that.
+ */
+export const MultiSelectField = ({
+  label,
+  allLabel,
+  values,
+  onChange,
+  options,
+}: {
+  label: string;
+  allLabel: string;
+  values: string[];
+  onChange: (v: string[]) => void;
+  options: { value: string; label: string }[];
+}) => {
+  const toggle = (value: string, checked: boolean) =>
+    onChange(checked ? [...values, value] : values.filter((v) => v !== value));
+  const summary =
+    values.length === 0
+      ? allLabel
+      : values.length === 1
+        ? options.find((o) => o.value === values[0])?.label || values[0]
+        : `${label}: ${values.length} selected`;
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={label}
+          className="flex h-10 items-center gap-2 rounded-full border border-input bg-background px-4 text-sm"
+        >
+          <span className="max-w-[180px] truncate">{summary}</span>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="max-h-[320px] w-60 overflow-y-auto rounded-2xl">
+        <DropdownMenuLabel>{label}</DropdownMenuLabel>
+        <DropdownMenuItem
+          onSelect={(e) => {
+            e.preventDefault();
+            onChange([]);
+          }}
+        >
+          {allLabel}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        {options.map((o) => (
+          <DropdownMenuCheckboxItem
+            key={o.value}
+            checked={values.includes(o.value)}
+            onCheckedChange={(checked) => toggle(o.value, checked === true)}
+            onSelect={(e) => e.preventDefault()}
+          >
+            {o.label}
+          </DropdownMenuCheckboxItem>
+        ))}
+        {options.length === 0 && <DropdownMenuItem disabled>No options yet</DropdownMenuItem>}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};
 
 export const TableWrap = ({ children }: { children: ReactNode }) => (
   // From tablet width up the table fits its space (cells wrap); only phones scroll sideways.

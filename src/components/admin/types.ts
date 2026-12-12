@@ -85,6 +85,8 @@ export interface Payment {
   fresher_id: number | string | null;
   full_name: string | null;
   matric_no: string | null;
+  department?: string | null;
+  level?: string | null;
   account_type: string | null;
   amount: number | string;
   reference: string;

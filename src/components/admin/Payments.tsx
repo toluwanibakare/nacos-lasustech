@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Payment } from "./types";
-import { AsyncBody, Card, FilterBar, PageHeader, Pill, SearchInput, SelectField, StatCard, TableWrap, Td, Th } from "./shared";
+import { AsyncBody, Card, FilterBar, MultiSelectField, PageHeader, Pill, SearchInput, SelectField, StatCard, TableWrap, Td, Th } from "./shared";
 import HocMaterials from "./HocMaterials";
-import { formatDate, formatNaira, isSuccess, useAdminData, useDebouncedValue } from "./utils";
+import { LEVEL_FILTERS, formatDate, formatNaira, isSuccess, levelLabel, useAdminData, useDebouncedValue } from "./utils";
 
 export const PAYMENT_TYPE_LABEL: Record<string, string> = {
   dues: "Dues",
@@ -18,10 +18,20 @@ const Payments = () => {
   const [status, setStatus] = useState("");
   const [type, setType] = useState("");
   const [session, setSession] = useState("");
+  const [departments, setDepartments] = useState<string[]>([]);
+  const [levels, setLevels] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const q = useDebouncedValue(search.trim().toLowerCase());
 
   const sessions = useMemo(() => Array.from(new Set(data.map((p) => p.session).filter(Boolean) as string[])).sort().reverse(), [data]);
+  const departmentOptions = useMemo(
+    () => Array.from(new Set(data.map((p) => p.department).filter(Boolean) as string[])).sort(),
+    [data],
+  );
+  const levelOptions = useMemo(() => {
+    const present = new Set(data.map((p) => p.level).filter(Boolean) as string[]);
+    return LEVEL_FILTERS.filter((l) => present.has(l));
+  }, [data]);
 
   const rows = useMemo(
     () =>
@@ -29,9 +39,11 @@ const Payments = () => {
         if (status && p.status !== status) return false;
         if (type && p.payment_type !== type) return false;
         if (session && p.session !== session) return false;
+        if (departments.length && !departments.includes(p.department || "")) return false;
+        if (levels.length && !levels.includes(p.level || "")) return false;
         return !q || `${p.full_name || ""} ${p.matric_no || ""} ${p.reference}`.toLowerCase().includes(q);
       }),
-    [data, status, type, session, q],
+    [data, status, type, session, departments, levels, q],
   );
 
   const successful = rows.filter((p) => isSuccess(p.status));
@@ -61,6 +73,8 @@ const Payments = () => {
       <Card>
         <FilterBar>
           <SearchInput value={search} onChange={setSearch} placeholder="Search name, matric or reference" />
+          <MultiSelectField label="Department" allLabel="All departments" values={departments} onChange={setDepartments} options={departmentOptions.map((d) => ({ value: d, label: d }))} />
+          <MultiSelectField label="Level" allLabel="All levels" values={levels} onChange={setLevels} options={levelOptions.map((l) => ({ value: l, label: levelLabel(l) }))} />
           <SelectField label="Status" value={status} onChange={setStatus} options={[{ value: "", label: "All statuses" }, { value: "success", label: "Success" }, { value: "pending", label: "Pending" }, { value: "failed", label: "Failed" }]} />
           <SelectField label="Type" value={type} onChange={setType} options={[{ value: "", label: "All types" }, ...Object.entries(PAYMENT_TYPE_LABEL).map(([value, label]) => ({ value, label }))]} />
           <SelectField label="Session" value={session} onChange={setSession} options={[{ value: "", label: "All sessions" }, ...sessions.map((s) => ({ value: s, label: s }))]} />
@@ -72,6 +86,7 @@ const Payments = () => {
                 <thead>
                   <tr>
                     <Th>Who</Th>
+                    <Th>Dept / Level</Th>
                     <Th>Type</Th>
                     <Th>Amount</Th>
                     <Th>Status</Th>
@@ -86,6 +101,10 @@ const Payments = () => {
                       <Td>
                         <p className="font-semibold">{p.full_name || "-"}</p>
                         <p className="text-xs text-muted-foreground">{p.matric_no || (p.account_type === "fresher" ? "Fresher" : "")}</p>
+                      </Td>
+                      <Td className="text-xs">
+                        {p.department || "-"}
+                        <p className="text-muted-foreground">{levelLabel(p.level)}</p>
                       </Td>
                       <Td>
                         {PAYMENT_TYPE_LABEL[p.payment_type] || p.payment_type}
