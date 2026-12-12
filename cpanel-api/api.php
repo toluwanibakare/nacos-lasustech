@@ -117,6 +117,8 @@ if ($method === 'GET' && $action === 'get_all_payments') {
     json_out($pdo->query(
         "SELECT p.*, COALESCE(s.full_name, f.full_name) AS full_name,
                 COALESCE(s.matric_no, f.matric_no) AS matric_no,
+                COALESCE(s.department, f.department) AS department,
+                COALESCE(s.level, f.level) AS level,
                 IF(p.fresher_id IS NOT NULL AND p.student_id IS NULL, 'fresher', 'student') AS account_type,
                 h.title AS item_title
          FROM payments p
