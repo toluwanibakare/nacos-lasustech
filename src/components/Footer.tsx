@@ -26,6 +26,7 @@ const quickLinks = [
   { label: "Executives", path: "/executives" },
   { label: "Events", path: "/events" },
   { label: "Gallery", path: "/gallery" },
+  { label: "Store", path: "/store" },
   { label: "Donate", path: "/donate" },
 ];
 
