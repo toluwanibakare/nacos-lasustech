@@ -22,6 +22,7 @@ import AdminPortal from "./pages/AdminPortal.tsx";
 // import VoteAmount from "./pages/VoteAmount.tsx"; // voting disabled
 import NotFound from "./pages/NotFound.tsx";
 import Donate from "./pages/Donate.tsx";
+import Store from "./pages/Store.tsx";
 import ScrollToTop from "./components/ScrollToTop";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import { isAwardsHost } from "@/lib/api";
@@ -71,6 +72,7 @@ const AnimatedRoutes = ({ awardsMode }: { awardsMode: boolean }) => {
             <Route path="/vote-amount" element={<VoteAmount />} />
             */}
             <Route path="/donate" element={awardsMode ? <NotFound /> : <Donate />} />
+            <Route path="/store" element={awardsMode ? <NotFound /> : <Store />} />
             <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
