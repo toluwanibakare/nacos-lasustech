@@ -37,7 +37,7 @@ const quickActions = [
   { icon: LogIn, label: "Login", path: "#", action: "login", targetTab: "overview", desc: "Access your member portal" },
   { icon: CreditCard, label: "Pay Dues", path: "#", action: "login", targetTab: "dues", desc: "Pay your NACOS dues" },
   { icon: IdCard, label: "ID Card", path: "#", action: "login", targetTab: "idcard", desc: "Register for your NACOS ID" },
-  { icon: BookOpen, label: "Constitution", path: "/constitution", desc: "Read the chapter constitution" },
+  { icon: BookOpen, label: "Constitution", path: "/constitution", desc: "Amendment in progress" },
 ];
 
 const galleryImages = [moment1, moment2, moment3, moment4];
@@ -462,12 +462,12 @@ const Index = () => {
             <SectionHeading
               label="Document"
               title="Chapter Constitution"
-              description="The official governing document of NACOS LASUSTECH Chapter. Read or download the full constitution."
+              description="The chapter constitution is currently under amendment review and is temporarily unavailable. The updated version will be published here once the amendment process is complete."
             />
             <div className="mt-6">
               <Link to="/constitution">
                 <Button className="gap-2 font-semibold">
-                  Read Constitution <ArrowRight className="h-3.5 w-3.5" />
+                  View Status <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>
             </div>
