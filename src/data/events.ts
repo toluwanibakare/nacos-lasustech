@@ -3,6 +3,7 @@ import bootcampFlyer from "@/assets/Events/PHOTO-2026-04-28-12-14-22.jpg";
 import ladiesInTechFlyer from "@/assets/Events/PHOTO-2026-04-29-09-06-01.jpg";
 import hodCupFlyer from "@/assets/Events/PHOTO-2026-04-24-17-16-18.jpg";
 import nccVisitFlyer from "@/assets/Events/ncc-visit/IMG-16.jpg";
+import freshersDayFlyer from "@/assets/Events/freshers-day/flyer.svg";
 
 export interface Event {
   id: string;
@@ -16,6 +17,15 @@ export interface Event {
 }
 
 export const events: Event[] = [
+  {
+    id: "freshers-day-handover",
+    title: "NACOS FRESHERS DAY & EXECUTIVE HANDOVER CEREMONY",
+    date: "Tuesday, December 15, 2026, 2:00 PM prompt, Ajara Hall, LASUSTECH",
+    description: "Theme: Start Right, Finish Strong. The first event of the session, welcoming freshers into NACOS LASUSTECH and handing over to the new executive council. Featuring a keynote by Dr. Idris Aremu, HOD Computer Science, the handover ceremony, Presidential address by Toluwani Bakare, Know Your Department by the Lady Vice President, a tech talk by Makanjuola Emmanuel of TechXplorers, Ladies in Tech by Owolabi Grace of HerTechNexus, guest artists Blue Prinz and Oma Choko, plus games, giveaways, snacks and souvenir. Programme runs to about 5:25 PM.",
+    image: freshersDayFlyer,
+    upcoming: true,
+    contain: true,
+  },
   {
     id: "ncc-visit",
     title: "HONORARY VISIT TO THE NCC CHAIRMAN",
